@@ -1,0 +1,18 @@
+{
+    "sourceFile": "nodered-flow.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1762275146549,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1762275146549,
+            "name": "Commit-0",
+            "content": "[\r\n  {\r\n    \"id\": \"a1b2c3d4.e5f6\",\r\n    \"type\": \"inject\",\r\n    \"z\": \"flow1\",\r\n    \"name\": \"Simulate every 5s\",\r\n    \"props\": [\r\n      {\r\n        \"p\": \"payload\"\r\n      }\r\n    ],\r\n    \"repeat\": \"5\",\r\n    \"crontab\": \"\",\r\n    \"once\": true,\r\n    \"onceDelay\": \"2\",\r\n    \"topic\": \"\",\r\n    \"payload\": \"{}\",\r\n    \"payloadType\": \"json\",\r\n    \"x\": 160,\r\n    \"y\": 140,\r\n    \"wires\": [\r\n      [\r\n        \"b1c2d3e4.f5g6\"\r\n      ]\r\n    ],\r\n    \"icon\": \"font-awesome/fa-bolt\"\r\n  },\r\n  {\r\n    \"id\": \"b1c2d3e4.f5g6\",\r\n    \"type\": \"function\",\r\n    \"z\": \"flow1\",\r\n    \"name\": \"Create gas payload\",\r\n    \"func\": \"// Simulate MQ135 and MQ5 values\\nvar mq135 = (Math.random()*400 + 100).toFixed(2); // 100 - 500\\nvar mq5  = (Math.random()*300 + 50).toFixed(2);  // 50 - 350\\n\\n// Build payload in InfluxDB format expected by node\\nmsg.payload = [\\n    {\\n        measurement: \\\"gas_data\\\",\\n        fields: { MQ135: parseFloat(mq135), MQ5: parseFloat(mq5) }\\n    }\\n];\\n\\nnode.status({fill:\\\"green\\\",shape:\\\"dot\\\",text:`MQ135:${mq135} MQ5:${mq5}`});\\nreturn msg;\",\r\n    \"outputs\": 1,\r\n    \"noerr\": 0,\r\n    \"initialize\": \"\",\r\n    \"finalize\": \"\",\r\n    \"x\": 370,\r\n    \"y\": 140,\r\n    \"wires\": [\r\n      [\r\n        \"c1d2e3f4.g5h6\",\r\n        \"d1e2f3g4.h5i6\"\r\n      ]\r\n    ],\r\n    \"icon\": \"font-awesome/fa-wrench\"\r\n  },\r\n  {\r\n    \"id\": \"c1d2e3f4.g5h6\",\r\n    \"type\": \"influxdb out\",\r\n    \"z\": \"flow1\",\r\n    \"influxdb\": \"influx_config\",\r\n    \"name\": \"Write to InfluxDB\",\r\n    \"measurement\": \"\",\r\n    \"precision\": \"\",\r\n    \"retentionPolicy\": \"\",\r\n    \"database\": \"\",\r\n    \"retentionPolicyV18\": \"\",\r\n    \"precisionV18\": \"\",\r\n    \"x\": 610,\r\n    \"y\": 120,\r\n    \"wires\": []\r\n  },\r\n  {\r\n    \"id\": \"d1e2f3g4.h5i6\",\r\n    \"type\": \"debug\",\r\n    \"z\": \"flow1\",\r\n    \"name\": \"Debug payload\",\r\n    \"active\": false,\r\n    \"tosidebar\": true,\r\n    \"console\": false,\r\n    \"tostatus\": false,\r\n    \"complete\": \"payload\",\r\n    \"targetType\": \"msg\",\r\n    \"x\": 610,\r\n    \"y\": 160,\r\n    \"wires\": []\r\n  },\r\n  {\r\n    \"id\": \"influx_config\",\r\n    \"type\": \"influxdb\",\r\n    \"hostname\": \"influxdb\",\r\n    \"port\": \"8086\",\r\n    \"protocol\": \"http\",\r\n    \"database\": \"gasdb\",\r\n    \"name\": \"influxdb_local\",\r\n    \"usetls\": false,\r\n    \"tls\": \"\",\r\n    \"influxdbVersion\": \"1.8\",\r\n    \"username\": \"admin\",\r\n    \"password\": \"adminpass\",\r\n    \"secure\": false,\r\n    \"rejectUnauthorized\": false\r\n  }\r\n]\r\n"
+        }
+    ]
+}

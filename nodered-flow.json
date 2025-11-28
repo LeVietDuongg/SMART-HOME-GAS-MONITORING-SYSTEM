@@ -1,0 +1,95 @@
+[
+  {
+    "id": "a1b2c3d4.e5f6",
+    "type": "inject",
+    "z": "flow1",
+    "name": "Simulate every 5s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 160,
+    "y": 140,
+    "wires": [
+      [
+        "b1c2d3e4.f5g6"
+      ]
+    ],
+    "icon": "font-awesome/fa-bolt"
+  },
+  {
+    "id": "b1c2d3e4.f5g6",
+    "type": "function",
+    "z": "flow1",
+    "name": "Create gas payload",
+    "func": "// Simulate MQ135 and MQ5 values\nvar mq135 = (Math.random()*400 + 100).toFixed(2); // 100 - 500\nvar mq5  = (Math.random()*300 + 50).toFixed(2);  // 50 - 350\n\n// Build payload in InfluxDB format expected by node\nmsg.payload = [\n    {\n        measurement: \"gas_data\",\n        fields: { MQ135: parseFloat(mq135), MQ5: parseFloat(mq5) }\n    }\n];\n\nnode.status({fill:\"green\",shape:\"dot\",text:`MQ135:${mq135} MQ5:${mq5}`});\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "x": 370,
+    "y": 140,
+    "wires": [
+      [
+        "c1d2e3f4.g5h6",
+        "d1e2f3g4.h5i6"
+      ]
+    ],
+    "icon": "font-awesome/fa-wrench"
+  },
+  {
+    "id": "c1d2e3f4.g5h6",
+    "type": "influxdb out",
+    "z": "flow1",
+    "influxdb": "influx_config",
+    "name": "Write to InfluxDB",
+    "measurement": "",
+    "precision": "",
+    "retentionPolicy": "",
+    "database": "",
+    "retentionPolicyV18": "",
+    "precisionV18": "",
+    "x": 610,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "d1e2f3g4.h5i6",
+    "type": "debug",
+    "z": "flow1",
+    "name": "Debug payload",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 610,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "influx_config",
+    "type": "influxdb",
+    "hostname": "influxdb",
+    "port": "8086",
+    "protocol": "http",
+    "database": "gasdb",
+    "name": "influxdb_local",
+    "usetls": false,
+    "tls": "",
+    "influxdbVersion": "1.8",
+    "username": "admin",
+    "password": "adminpass",
+    "secure": false,
+    "rejectUnauthorized": false
+  }
+]

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "RESOURCES_LIST.txt",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1762284827840,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1762284827840,
+            "name": "Commit-0",
+            "content": "RESOURCES_LIST - gas-dashboard (snapshot for report)\r\n\r\nFiles to KEEP (recommended):\r\n- docker-compose.yml                          # Docker stack\r\n- nodered-flow.json                           # Node-RED flow (sensor simulation)\r\n- grafana-dashboard-direct.json               # Dashboard JSON (imported)\r\n- lstm_co_model.h5                            # CO model\r\n- lstm_eth_model_gen.h5                       # Ethanol model\r\n- lstm_ht_model.h5                            # Temperature model\r\n- ml_predictor_mocked.py                      # ML predictor (mocked features)\r\n- manage.ps1                                  # management script\r\n- DEPLOYMENT-GUIDE.md                         # deployment instructions\r\n- DEPLOY-QUICKSTART.md                        # quickstart\r\n- README.md                                   # main doc\r\n- MODEL-FEATURES-REQUIRED.md                  # features doc\r\n- REPORT_DRAFT.md                              # report draft\r\n- RESOURCES_LIST.txt                            # this file\r\n\r\nTest/temp files REMOVED (completed):\r\n- test-data.ps1                               # deleted ✓\r\n- generate-diverse-data.ps1                   # deleted ✓\r\n- ml_predictor_padded.py                      # deleted ✓\r\n- start-ngrok.ps1                             # deleted ✓\r\n- NGROK-SETUP.ps1                             # deleted ✓\r\n- CLOUDFLARE-TUNNEL.ps1                       # deleted ✓\r\n\r\nOther training / evaluation scripts (KEEP as evidence):\r\n- create_lstm_sequences*.py (create sequences scripts)\r\n- train_lstm_co.py, train_lstm_eth_generator.py, train_svm_*.py (training code) - keep for evidence\r\n- generate_lstm_eval_plots_*.py (evaluation plots) - keep\r\n\r\nNotes:\r\n- Model files (.h5) may be large; keep them as primary evidence.\r\n- If you want a minimal submission, we can remove training scripts and keep only artifacts used in the demo (stack + predictor + dashboard + models).\r\n\r\nNext step: confirm which candidate files to remove. After confirmation I will delete them and create `resources_package.zip` containing all kept files for submission.\r\n"
+        }
+    ]
+}

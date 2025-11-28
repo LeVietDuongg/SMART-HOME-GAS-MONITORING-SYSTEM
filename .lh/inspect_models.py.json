@@ -1,0 +1,18 @@
+{
+    "sourceFile": "inspect_models.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1762284825359,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1762284825359,
+            "name": "Commit-0",
+            "content": "\"\"\"\r\nScript to inspect LSTM model architectures\r\nShows input shape, layers, and expected features\r\n\"\"\"\r\nimport tensorflow as tf\r\nfrom tensorflow import keras\r\n\r\nMODELS = {\r\n    'co': 'lstm_co_model.h5',\r\n    'ethanol': 'lstm_eth_model_gen.h5',\r\n    'temperature': 'lstm_ht_model.h5'\r\n}\r\n\r\nprint(\"=\" * 60)\r\nprint(\"  MODEL ARCHITECTURE INSPECTOR\")\r\nprint(\"=\" * 60)\r\n\r\nfor name, path in MODELS.items():\r\n    print(f\"\\n{'='*60}\")\r\n    print(f\"Model: {name.upper()}\")\r\n    print(f\"File: {path}\")\r\n    print(\"=\" * 60)\r\n    \r\n    try:\r\n        # Load model without compiling\r\n        model = keras.models.load_model(path, compile=False)\r\n        \r\n        # Print summary\r\n        print(\"\\nModel Summary:\")\r\n        model.summary()\r\n        \r\n        # Get input shape\r\n        input_shape = model.input_shape\r\n        print(f\"\\n📊 Input Shape: {input_shape}\")\r\n        print(f\"   - Batch: {input_shape[0]}\")\r\n        print(f\"   - Sequence Length: {input_shape[1]}\")\r\n        print(f\"   - Number of Features: {input_shape[2]}\")\r\n        \r\n        # Get output shape\r\n        output_shape = model.output_shape\r\n        print(f\"\\n📤 Output Shape: {output_shape}\")\r\n        \r\n        print(f\"\\n✅ Successfully inspected {name} model\")\r\n        \r\n    except Exception as e:\r\n        print(f\"\\n❌ Error inspecting {name} model: {e}\")\r\n\r\nprint(\"\\n\" + \"=\" * 60)\r\nprint(\"SUMMARY:\")\r\nprint(\"=\" * 60)\r\nprint(\"\\nYour models expect these input shapes:\")\r\nfor name, path in MODELS.items():\r\n    try:\r\n        model = keras.models.load_model(path, compile=False)\r\n        input_shape = model.input_shape\r\n        print(f\"  {name:12s}: (batch, {input_shape[1]}, {input_shape[2]}) = (?, {input_shape[1]} timesteps, {input_shape[2]} features)\")\r\n    except:\r\n        print(f\"  {name:12s}: Failed to load\")\r\n\r\nprint(\"\\n\" + \"=\" * 60)\r\nprint(\"\\n💡 TIP: You need to provide the exact number of features\")\r\nprint(\"   that the model was trained with!\")\r\nprint(\"=\" * 60)\r\n"
+        }
+    ]
+}

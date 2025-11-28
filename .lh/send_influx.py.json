@@ -1,0 +1,18 @@
+{
+    "sourceFile": "send_influx.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1762275917933,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1762275917933,
+            "name": "Commit-0",
+            "content": "\"\"\"\r\nScript Python để mô phỏng gửi dữ liệu cảm biến gas tới InfluxDB\r\nThay thế cho Node-RED nếu muốn dùng Python\r\n\"\"\"\r\nimport time\r\nimport random\r\nimport requests\r\n\r\nINFLUX_URL = \"http://localhost:8086/write?db=gasdb\"\r\n# Nếu bạn bật authentication, dùng:\r\n# INFLUX_URL = \"http://admin:adminpass@localhost:8086/write?db=gasdb\"\r\n\r\ndef main():\r\n    print(\"Bắt đầu gửi dữ liệu mô phỏng tới InfluxDB...\")\r\n    print(\"Nhấn Ctrl+C để dừng\\n\")\r\n    \r\n    try:\r\n        while True:\r\n            # Tạo giá trị ngẫu nhiên cho MQ135 và MQ5\r\n            mq135 = round(random.uniform(100, 500), 2)\r\n            mq5 = round(random.uniform(50, 350), 2)\r\n            \r\n            # InfluxDB Line Protocol: measurement field1=val,field2=val\r\n            payload = f\"gas_data MQ135={mq135},MQ5={mq5}\"\r\n            \r\n            try:\r\n                # Gửi dữ liệu tới InfluxDB\r\n                r = requests.post(INFLUX_URL, data=payload)\r\n                \r\n                if r.status_code == 204:\r\n                    print(f\"✓ [OK] MQ135={mq135}, MQ5={mq5}\")\r\n                else:\r\n                    print(f\"✗ [ERROR {r.status_code}] {payload}\")\r\n                    print(f\"  Response: {r.text}\")\r\n            except requests.exceptions.RequestException as e:\r\n                print(f\"✗ [CONNECTION ERROR] {e}\")\r\n            \r\n            # Chờ 5 giây trước khi gửi dữ liệu tiếp theo\r\n            time.sleep(5)\r\n            \r\n    except KeyboardInterrupt:\r\n        print(\"\\n\\nDừng script. Tạm biệt!\")\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n"
+        }
+    ]
+}

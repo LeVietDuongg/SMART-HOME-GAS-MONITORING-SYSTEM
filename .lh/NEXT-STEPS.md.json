@@ -1,0 +1,18 @@
+{
+    "sourceFile": "NEXT-STEPS.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1762275917173,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1762275917173,
+            "name": "Commit-0",
+            "content": "# 🎯 CÁC BƯỚC TIẾP THEO\r\n\r\n## ✅ Đã Hoàn Thành\r\n- ✓ Docker containers đang chạy\r\n- ✓ Database `gasdb` đã được tạo\r\n- ✓ User admin đã được thiết lập\r\n- ✓ File cấu hình đã sẵn sàng\r\n\r\n## 📌 Làm Gì Tiếp Theo?\r\n\r\n### 1. Cấu hình Node-RED (5 phút)\r\n\r\n**Mở Node-RED:** http://localhost:1880\r\n\r\n**Các bước:**\r\n1. Menu ☰ → Manage Palette → Install\r\n2. Tìm: `node-red-contrib-influxdb` → Install\r\n3. Menu ☰ → Import → Chọn file `nodered-flow.json`\r\n4. Nhấn **Deploy** (nút đỏ góc trên phải)\r\n\r\n✅ Xong! Dữ liệu sẽ tự động gửi mỗi 5 giây.\r\n\r\n---\r\n\r\n### 2. Cấu hình Grafana (10 phút)\r\n\r\n**Mở Grafana:** http://localhost:3000\r\n\r\n**Login:**\r\n- Username: `admin`\r\n- Password: `admin`\r\n- (Sẽ yêu cầu đổi mật khẩu)\r\n\r\n**Thêm Data Source:**\r\n1. Click **Plugins and data** (sidebar bên trái) → **Data sources**\r\n2. Hoặc mở trực tiếp: http://localhost:3000/connections/datasources\r\n3. Click **Add data source** → Chọn **InfluxDB**\r\n3. Điền:\r\n   ```\r\n   Query Language: InfluxQL\r\n   URL: http://influxdb:8086\r\n   Database: gasdb\r\n   User: admin\r\n   Password: adminpass\r\n   ```\r\n4. Save & Test\r\n\r\n**Tạo Dashboard:**\r\n1. ➕ Create → Dashboard → Add new panel\r\n2. Query:\r\n   ```\r\n   FROM: gas_data\r\n   SELECT: field(MQ135) mean()\r\n   GROUP BY: time($__interval)\r\n   ```\r\n3. Thêm query cho MQ5\r\n4. Apply → Save dashboard\r\n\r\n---\r\n\r\n### 3. Xem Kết Quả\r\n\r\n**Kiểm tra dữ liệu:**\r\n```powershell\r\n.\\manage.ps1 test\r\n```\r\n\r\n**Xem logs:**\r\n```powershell\r\n.\\manage.ps1 logs-node\r\n```\r\n\r\n---\r\n\r\n## 🛠️ Script Quản Lý\r\n\r\nSử dụng `manage.ps1` để quản lý Docker:\r\n\r\n```powershell\r\n# Xem trạng thái\r\n.\\manage.ps1 status\r\n\r\n# Xem URLs\r\n.\\manage.ps1 urls\r\n\r\n# Kiểm tra dữ liệu\r\n.\\manage.ps1 test\r\n\r\n# Xem logs\r\n.\\manage.ps1 logs-node\r\n\r\n# Khởi động lại\r\n.\\manage.ps1 restart\r\n\r\n# Dừng tất cả\r\n.\\manage.ps1 stop\r\n\r\n# Khởi động lại\r\n.\\manage.ps1 start\r\n```\r\n\r\n---\r\n\r\n## 📖 Tài Liệu\r\n\r\n- **QUICKSTART.md** - Hướng dẫn nhanh\r\n- **README.md** - Hướng dẫn chi tiết đầy đủ\r\n\r\n---\r\n\r\n## ⚡ Lưu Ý Quan Trọng\r\n\r\n1. **Hostname trong Node-RED:** Phải dùng `influxdb` (KHÔNG phải localhost)\r\n2. **Time Range trong Grafana:** Chọn \"Last 5 minutes\" để thấy dữ liệu ngay\r\n3. **Deploy trong Node-RED:** Luôn nhấn Deploy sau khi import flow\r\n\r\n---\r\n\r\n## 🔗 URLs Quan Trọng\r\n\r\n| Service | URL | Login |\r\n|---------|-----|-------|\r\n| Node-RED | http://localhost:1880 | - |\r\n| Grafana | http://localhost:3000 | admin / admin |\r\n| InfluxDB | http://localhost:8086 | admin / adminpass |\r\n\r\n---\r\n\r\n**Chúc bạn thành công! 🎉**\r\n\r\nNếu gặp lỗi, check: `.\\manage.ps1 logs-node`\r\n"
+        }
+    ]
+}
